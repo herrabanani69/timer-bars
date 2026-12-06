@@ -157,27 +157,39 @@ public class TimerBarsPlugin extends Plugin {
 
   @Subscribe
   public void onChatMessage(ChatMessage event) {
+    // the resurrect message can come as a filterable (spam) message, like in core Timers & Buffs
     if (event.getType() != ChatMessageType.GAMEMESSAGE && event.getType() != ChatMessageType.SPAM) {
       return;
     }
     var msg = Text.removeTags(event.getMessage());
-    if (msg.startsWith("You resurrect a ") && msg.endsWith(" thrall.")) {
-      // 1 tick per Magic level, doubled with the Combat Achievements master tier
-      int t = client.getBoostedSkillLevel(Skill.MAGIC);
-      if (client.getVarbitValue(VarbitID.CA_TIER_STATUS_MASTER) == 2) {
-        t *= 2;
-      }
-      int i = TimerBar.THRALL.ordinal();
-      left[i] = t;
-      full[i] = t;
+    if (msg.contains("You resurrect a ") && msg.endsWith(" thrall.")) {
+      startThrall();
     }
   }
 
   @Subscribe
   public void onVarbitChanged(VarbitChanged event) {
-    if (event.getVarbitId() == VarbitID.ARCEUUS_RESURRECTION_ACTIVE && event.getValue() == 0) {
-      left[TimerBar.THRALL.ordinal()] = 0;
+    if (event.getVarbitId() != VarbitID.ARCEUUS_RESURRECTION_ACTIVE) {
+      return;
     }
+    int i = TimerBar.THRALL.ordinal();
+    if (event.getValue() == 0) {
+      left[i] = 0;
+    } else if (left[i] <= 0) {
+      // the game marks a thrall as active: start the bar even if the chat message was missed
+      startThrall();
+    }
+  }
+
+  /** 1 tick per Magic level, doubled with the Combat Achievements master tier. */
+  private void startThrall() {
+    int t = client.getBoostedSkillLevel(Skill.MAGIC);
+    if (client.getVarbitValue(VarbitID.CA_TIER_STATUS_MASTER) == 2) {
+      t *= 2;
+    }
+    int i = TimerBar.THRALL.ordinal();
+    left[i] = t;
+    full[i] = t;
   }
 
   // ---------- read by the overlays ----------
