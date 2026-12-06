@@ -157,7 +157,7 @@ public class TimerBarsPlugin extends Plugin {
 
   @Subscribe
   public void onChatMessage(ChatMessage event) {
-    if (event.getType() != ChatMessageType.GAMEMESSAGE) {
+    if (event.getType() != ChatMessageType.GAMEMESSAGE && event.getType() != ChatMessageType.SPAM) {
       return;
     }
     var msg = Text.removeTags(event.getMessage());
