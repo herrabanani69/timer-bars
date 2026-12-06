@@ -14,6 +14,7 @@ import net.runelite.api.gameval.VarbitID;
 @Getter
 @RequiredArgsConstructor
 enum TimerBar {
+  THRALL("Thrall", "thrall", -1, -1, 0, new Color(110, 200, 110), null),
   DIVINE_COMBAT("Divine super combat", "divines", ItemID._4DOSEDIVINECOMBAT, VarbitID.DIVINECOMBAT_POTION_TIME, 1, new Color(200, 60, 60), null),
   DIVINE_ATTACK("Divine super attack", "divines", ItemID._4DOSEDIVINEATTACK, VarbitID.DIVINEATTACK_POTION_TIME, 1, new Color(70, 90, 220), null),
   DIVINE_STRENGTH("Divine super strength", "divines", ItemID._4DOSEDIVINESTRENGTH, VarbitID.DIVINESTRENGTH_POTION_TIME, 1, new Color(220, 220, 220), null),
@@ -31,7 +32,6 @@ enum TimerBar {
   SURGE("Surge potion", "other", ItemID._4DOSESURGE, VarbitID.SURGE_POTION_TIMER, 10, new Color(240, 210, 60), null),
   MOONLIGHT("Moonlight potion", "other", ItemID._4DOSEMOONLIGHTPOTION, VarbitID.MOONLIGHT_POTION_TIME, 1, new Color(120, 160, 240), null),
   IMBUED_HEART("Imbued heart cooldown", "heart", ItemID.IMBUED_HEART, VarbitID.IMBUED_HEART_TIMER, 10, new Color(160, 30, 60), null),
-  THRALL("Thrall", "thrall", -1, -1, 0, new Color(110, 200, 110), null),
   // stat boosts (super combat, ranging, magic potions etc.): no game timer, the boost drops 1 level per minute
   ATTACK_BOOST("Attack boost", "stats", -1, -1, 0, new Color(140, 40, 40), Skill.ATTACK),
   STRENGTH_BOOST("Strength boost", "stats", -1, -1, 0, new Color(40, 140, 60), Skill.STRENGTH),
