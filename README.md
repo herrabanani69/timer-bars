@@ -30,3 +30,7 @@ before the first drop, it can be up to a minute too long.
 - **Flash below (seconds)**: the bar flashes red near the end
 - **Show all bars (to arrange)**: shows every enabled bar so you can drag them into place
 - Each timer group can be turned on or off
+
+## Feedback
+
+Bug, idea or anything else? Use the [feedback form](https://docs.google.com/forms/d/e/1FAIpQLSfKCNmaKbTQx9atJaVHFowWM4Xoc5LQqnwhGkHMo4a9uv8v8w/viewform), no account needed.
