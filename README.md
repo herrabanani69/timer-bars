@@ -11,6 +11,7 @@ The bars sit side by side in one box you can Alt+drag anywhere, or each bar can 
 - **Overload** (Nightmare Zone)
 - **Goading, prayer regeneration, surge and moonlight potions**
 - **Imbued / saturated heart cooldown** (off by default)
+- **Cannonballs** left in your dwarf multicannon: a full bar is what your cannon holds (30, or 35/45/60 with the medium/hard/elite Combat Achievement tiers)
 - **Thrall** (from the "You resurrect a ... thrall" message; 1 tick per Magic level, doubled with the Master combat achievement tier)
 - **Stat boosts** from normal potions (Attack, Strength, Defence, Ranged, Magic): the boost size and the time until it has fully worn off
 - **Skilling boosts** (off by default): the same for non-combat skills

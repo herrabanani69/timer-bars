@@ -15,6 +15,8 @@ import net.runelite.api.gameval.VarbitID;
 @RequiredArgsConstructor
 enum TimerBar {
   THRALL("Thrall", "thrall", -1, -1, 0, new Color(110, 200, 110), null),
+  // not a timer: cannonballs left in your dwarf multicannon, full = what your cannon holds
+  CANNON("Cannonballs", "cannon", ItemID.MCANNONBALL, -1, 0, new Color(150, 150, 160), null),
   DIVINE_COMBAT("Divine super combat", "divines", ItemID._4DOSEDIVINECOMBAT, VarbitID.DIVINECOMBAT_POTION_TIME, 1, new Color(200, 60, 60), null),
   DIVINE_ATTACK("Divine super attack", "divines", ItemID._4DOSEDIVINEATTACK, VarbitID.DIVINEATTACK_POTION_TIME, 1, new Color(70, 90, 220), null),
   DIVINE_STRENGTH("Divine super strength", "divines", ItemID._4DOSEDIVINESTRENGTH, VarbitID.DIVINESTRENGTH_POTION_TIME, 1, new Color(220, 220, 220), null),

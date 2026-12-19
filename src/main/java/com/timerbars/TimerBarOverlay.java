@@ -90,8 +90,10 @@ class TimerBarOverlay extends Overlay {
     boolean placeholder = left <= 0; // only when arranging
     double frac = placeholder ? 1 : Math.min(1, left / (double) Math.max(1, full));
     double seconds = left * 0.6;
-    boolean flash = !placeholder && config.warnSeconds() > 0 && seconds < config.warnSeconds()
-        && (System.currentTimeMillis() / 400) % 2 == 0;
+    boolean cannon = bar == TimerBar.CANNON;
+    boolean low = cannon ? config.cannonWarn() > 0 && left <= config.cannonWarn()
+        : config.warnSeconds() > 0 && seconds < config.warnSeconds();
+    boolean flash = !placeholder && low && (System.currentTimeMillis() / 400) % 2 == 0;
 
     // icon
     BufferedImage icon;
@@ -139,7 +141,8 @@ class TimerBarOverlay extends Overlay {
 
     // time left
     if (config.showText()) {
-      String text = placeholder ? "--" : format(seconds);
+      // the cannon bar counts balls, not time
+      String text = placeholder ? "--" : cannon ? String.valueOf(left) : format(seconds);
       g.setFont(FontManager.getRunescapeSmallFont());
       var fm = g.getFontMetrics();
       int tx = bx + (bw - fm.stringWidth(text)) / 2;

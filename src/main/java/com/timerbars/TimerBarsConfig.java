@@ -111,6 +111,20 @@ public interface TimerBarsConfig extends Config {
     return false;
   }
 
+  @ConfigItem(keyName = "cannon", name = "Cannonballs",
+      description = "Cannonballs left in your dwarf multicannon. A full bar is what your cannon holds (30, more with Combat Achievements).",
+      section = timers, position = 17)
+  default boolean cannon() {
+    return true;
+  }
+
+  @Range(min = 0, max = 60)
+  @ConfigItem(keyName = "cannonWarn", name = "Cannon flash below (balls)",
+      description = "The cannonball bar flashes when this many balls or fewer are left. 0 = never.", section = timers, position = 18)
+  default int cannonWarn() {
+    return 5;
+  }
+
   @ConfigItem(keyName = "thrall", name = "Thrall", description = "How long your thrall has left.", section = timers, position = 16)
   default boolean thrall() {
     return true;

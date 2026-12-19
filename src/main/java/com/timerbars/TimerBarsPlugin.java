@@ -11,6 +11,7 @@ import net.runelite.api.Skill;
 import net.runelite.api.events.ChatMessage;
 import net.runelite.api.events.GameTick;
 import net.runelite.api.events.VarbitChanged;
+import net.runelite.api.gameval.VarPlayerID;
 import net.runelite.api.gameval.VarbitID;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.Subscribe;
@@ -81,6 +82,10 @@ public class TimerBarsPlugin extends Plugin {
     for (var bar : TimerBar.values()) {
       int i = bar.ordinal();
       if (bar.getSkill() != null) {
+        continue;
+      }
+      if (bar == TimerBar.CANNON) {
+        updateCannon(i);
         continue;
       }
       if (bar == TimerBar.THRALL) {
@@ -181,6 +186,25 @@ public class TimerBarsPlugin extends Plugin {
     }
   }
 
+  /**
+   * Cannonballs in your cannon (the varp RuneLite's Cannon plugin reads). A full bar is your cannon's capacity:
+   * 30, raised by Combat Achievement tiers to 35 (medium), 45 (hard) and 60 (elite) (wiki: Dwarf multicannon).
+   * If the cannon ever holds more than that, the bar takes the bigger number.
+   */
+  private void updateCannon(int i) {
+    int balls = Math.max(0, client.getVarpValue(VarPlayerID.ROCKTHROWER));
+    int cap = 30;
+    if (client.getVarbitValue(VarbitID.CA_TIER_STATUS_ELITE) == 2) {
+      cap = 60;
+    } else if (client.getVarbitValue(VarbitID.CA_TIER_STATUS_HARD) == 2) {
+      cap = 45;
+    } else if (client.getVarbitValue(VarbitID.CA_TIER_STATUS_MEDIUM) == 2) {
+      cap = 35;
+    }
+    left[i] = balls;
+    full[i] = Math.max(cap, balls);
+  }
+
   /** 1 tick per Magic level, doubled with the Combat Achievements master tier. */
   private void startThrall() {
     int t = client.getBoostedSkillLevel(Skill.MAGIC);
@@ -232,6 +256,8 @@ public class TimerBarsPlugin extends Plugin {
         return config.heart();
       case "thrall":
         return config.thrall();
+      case "cannon":
+        return config.cannon();
       case "stats":
         return config.stats();
       case "skilling":
