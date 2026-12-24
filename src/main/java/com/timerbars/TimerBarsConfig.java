@@ -60,6 +60,13 @@ public interface TimerBarsConfig extends Config {
     return true;
   }
 
+  @ConfigItem(keyName = "ticks", name = "Show time in ticks",
+      description = "Write the time left in game ticks (0.6 seconds each), like 50t, instead of seconds.",
+      section = look, position = 4)
+  default boolean ticks() {
+    return false;
+  }
+
   @Range(min = 0, max = 120)
   @ConfigItem(keyName = "warnSeconds", name = "Flash below (seconds)",
       description = "The bar flashes when less than this much time is left. 0 = never.", section = look, position = 5)
@@ -123,6 +130,13 @@ public interface TimerBarsConfig extends Config {
       description = "The cannonball bar flashes when this many balls or fewer are left. 0 = never.", section = timers, position = 18)
   default int cannonWarn() {
     return 5;
+  }
+
+  @ConfigItem(keyName = "sail", name = "Sail boosts (wind motes)",
+      description = "The speed boost while sailing, from releasing a wind mote or trimming the sails (you or your crew).",
+      section = timers, position = 19)
+  default boolean sail() {
+    return true;
   }
 
   @ConfigItem(keyName = "thrall", name = "Thrall", description = "How long your thrall has left.", section = timers, position = 16)

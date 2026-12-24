@@ -43,6 +43,14 @@ public class TimerBarsPlugin extends Plugin {
   private final int[] full = new int[N]; // ticks when it was last topped up
   private final int[] lastDerived = new int[N];
   private final int[] boost = new int[N]; // current boost in levels, for stat bars
+  /** A gust can be trimmed for this many ticks. */
+  private static final int GUST_TICKS = 14;
+  private int sailTicks = 30; // how long a sail boost lasts; measured again each time one runs out
+  private int sailStart = -1; // tick the boost on now began, or -1
+  private int gustTick = -1000;
+  private int crewTick = -1000; // the crew's last trim, and when the boost before it began
+  private int beforeCrew = -1;
+  private int lastMotes = -1;
   private int lastDropTick = -1; // tick a boosted stat last dropped by one (the game's shared restore timer)
 
   @Provides
@@ -74,6 +82,11 @@ public class TimerBarsPlugin extends Plugin {
       boost[i] = 0;
     }
     lastDropTick = -1;
+    sailTicks = 30;
+    sailStart = -1;
+    gustTick = -1000;
+    crewTick = -1000;
+    lastMotes = -1;
   }
 
   @Subscribe
@@ -86,6 +99,12 @@ public class TimerBarsPlugin extends Plugin {
       }
       if (bar == TimerBar.CANNON) {
         updateCannon(i);
+        continue;
+      }
+      if (bar == TimerBar.SAIL_BOOST) {
+        checkStored();
+        left[i] = sailStart < 0 ? 0 : Math.max(0, sailStart + sailTicks - client.getTickCount());
+        full[i] = sailTicks;
         continue;
       }
       if (bar == TimerBar.THRALL) {
@@ -170,6 +189,45 @@ public class TimerBarsPlugin extends Plugin {
     if (msg.contains("You resurrect a ") && msg.endsWith(" thrall.")) {
       startThrall();
     }
+    updateSail(msg, client.getTickCount());
+  }
+
+  /**
+   * A released wind mote or a trimmed gust boosts the boat until "The wind dies down": 30 ticks, or 22 on some boats.
+   * Another one during a boost starts it again, it doesn't add up.
+   */
+  private void updateSail(String msg, int now) {
+    if (msg.contains("You feel a gust of wind")) {
+      gustTick = now;
+    } else if (msg.contains("You release the wind mote")
+        || msg.contains("You trim the sails") && msg.contains("burst of speed")
+        || msg.contains("watching your crew work") && now - gustTick <= GUST_TICKS) {
+      if (msg.contains("watching your crew work")) {
+        crewTick = now;
+        beforeCrew = sailStart;
+      }
+      sailStart = now;
+      gustTick = -1000;
+    } else if (msg.contains("The wind dies down")) {
+      if (sailStart >= 0 && now - sailStart >= 15 && now - sailStart <= 45) {
+        sailTicks = now - sailStart;
+      }
+      sailStart = -1;
+      gustTick = -1000;
+    }
+  }
+
+  /**
+   * With room in the wind catcher your crew's trim is stored as a mote and gives no boost, though its message is the
+   * same: one more mote right after it means no bar (or the one that was already running).
+   */
+  private void checkStored() {
+    int motes = client.getVarbitValue(VarbitID.SAILING_SIDEPANEL_BOAT_WIND_CHARGES);
+    if (lastMotes >= 0 && motes > lastMotes && client.getTickCount() - crewTick <= 2) {
+      sailStart = beforeCrew;
+      crewTick = -1000;
+    }
+    lastMotes = motes;
   }
 
   @Subscribe
@@ -256,6 +314,8 @@ public class TimerBarsPlugin extends Plugin {
         return config.heart();
       case "thrall":
         return config.thrall();
+      case "sail":
+        return config.sail();
       case "cannon":
         return config.cannon();
       case "stats":

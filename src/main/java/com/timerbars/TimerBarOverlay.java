@@ -92,7 +92,8 @@ class TimerBarOverlay extends Overlay {
     double seconds = left * 0.6;
     boolean cannon = bar == TimerBar.CANNON;
     boolean low = cannon ? config.cannonWarn() > 0 && left <= config.cannonWarn()
-        : config.warnSeconds() > 0 && seconds < config.warnSeconds();
+        : config.warnSeconds() > 0 && seconds < config.warnSeconds()
+        && (bar != TimerBar.SAIL_BOOST || left * 4 <= full); // lasts 18 seconds or less: only its last quarter flashes
     boolean flash = !placeholder && low && (System.currentTimeMillis() / 400) % 2 == 0;
 
     // icon
@@ -142,7 +143,7 @@ class TimerBarOverlay extends Overlay {
     // time left
     if (config.showText()) {
       // the cannon bar counts balls, not time
-      String text = placeholder ? "--" : cannon ? String.valueOf(left) : format(seconds);
+      String text = placeholder ? "--" : cannon ? String.valueOf(left) : config.ticks() ? left + "t" : format(seconds);
       g.setFont(FontManager.getRunescapeSmallFont());
       var fm = g.getFontMetrics();
       int tx = bx + (bw - fm.stringWidth(text)) / 2;
